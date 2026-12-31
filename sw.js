@@ -1,4 +1,4 @@
-const V='candil-mybjq7v2',F=['./','juego.js','manifest.webmanifest','icono-180.png','icono-512.png'];
+const V='candil-mybko14q',F=['./','juego.js','manifest.webmanifest','icono-180.png','icono-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('candil-')&&x!==V&&x!=='candil-letras').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin===location.origin)e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)));else if(/fonts\.(googleapis|gstatic)\.com$/.test(u.host))e.respondWith(caches.open('candil-letras').then(async c=>(await c.match(e.request))||fetch(e.request).then(r=>{c.put(e.request,r.clone());return r})))});
